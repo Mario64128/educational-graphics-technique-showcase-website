@@ -6,6 +6,33 @@
   height: 16.7dvh;
 }
 
+#right-view {
+  background-color: orange;
+  height: 100%;
+  min-width: 200px;
+}
+
+#options-space {
+  background-color: purple;
+  height: 70%;
+  border: solid black;
+  border-width: 0px 4.5px 4.5px 4.5px;
+  min-width: 200px;
+}
+
+#toolbox {
+  background-color: green;
+  border: solid black;
+  border-width: 0px 4.5px 4.5px 4.5px;
+  height: 17%;
+  min-width: 200px;
+}
+
+.info-box {
+  height: 13%;
+  min-height: fit-content;
+}
+
 .linkBox {
   border-style: solid;
   border-width: 4.5px 4.5px 4.5px 0;
@@ -15,6 +42,7 @@
   text-align: center;
   align-content: center;
   flex-grow: 1;
+  min-height: 120.5px;
 }
 
 .linkBox.split {

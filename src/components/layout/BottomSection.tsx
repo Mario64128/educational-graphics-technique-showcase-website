@@ -1,7 +1,4 @@
 import { Box, Link } from "@mui/material";
-import { useState } from "react";
-import { ResizableBox } from "react-resizable";
-import type { Size } from "../../App.tsx";
 
 const barButtons = ["MESH", "MODEL", "TEXTURE", "TRANSFORMS"];
 

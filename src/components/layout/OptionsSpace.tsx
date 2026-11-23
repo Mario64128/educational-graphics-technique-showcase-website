@@ -1,16 +1,10 @@
 import { Box } from "@mui/material";
+import ImportButton from "../ImportButton.tsx";
 
 function OptionsSpace() {
   return (
-    <Box
-      sx={{
-        backgroundColor: "purple",
-        height: "72dvh",
-        border: "3px solid black",
-        minWidth: "200px",
-      }}
-    >
-      11
+    <Box id="options-space">
+      <ImportButton type={"hello"} />
     </Box>
   );
 }

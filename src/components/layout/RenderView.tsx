@@ -2,39 +2,30 @@ import { React, JSX, useState } from "react";
 import { ResizableBox } from "react-resizable";
 import { Box, Stack } from "@mui/material";
 import type { Size } from "../../App.tsx";
+import BottomSection from "./BottomSection.tsx";
+import Renderer from "../Renderer.tsx";
 
-interface LeftViewProps {
-  size: Size;
-  maxSize: Size;
-  minSize: Size;
-  setSize: React.Dispatch<React.SetStateAction<number>>;
-}
+function RenderView(): JSX.Element {
+  const baseW: number = 1168;
+  const baseH: number = 657;
+  const maxSize: Size = { width: baseW, height: baseH };
+  const [size, setSize] = useState<Size>(maxSize);
 
-function RenderView({
-  size,
-  maxSize,
-  minSize,
-  setSize,
-}: LeftViewProps): JSX.Element {
   return (
     <ResizableBox
       style={{ backgroundColor: "gold", borderColor: "red" }}
       width={size.width}
       height={size.height}
-      resizeHandles={["s", "e", "se"]}
+      resizeHandles={["n", "s", "e", "se"]}
       maxConstraints={[maxSize.width, maxSize.height]}
-      minConstraints={[minSize.width, minSize.height]}
+      minConstraints={[maxSize.width / 1.5, maxSize.height / 1.5]}
       lockAspectRatio={false}
 
       onResize={(e, data) => {
         setSize(data.size);
       }}
     >
-      <img
-        width={size.width}
-        height={size.height}
-        src="../BlueEyesCat.webp"
-      ></img>
+      <Renderer size={size} />
     </ResizableBox>
   );
 }

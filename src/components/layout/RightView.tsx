@@ -1,22 +1,29 @@
-import { JSX, useState } from "react";
-import { ResizableBox } from "react-resizable";
-import { Box, Stack } from "@mui/material";
-import type { Size } from "../../App.tsx";
+import { JSX } from "react";
+import { Box, Typography } from "@mui/material";
+import OptionsSpace from "./OptionsSpace";
+import ToolBox from "./ToolBox";
 
-interface RightViewProps {
-  maxSize: Size;
+function RightView(): JSX.Element {
+  return (
+    <Box id="right-view">
+      <InfoBox title={"Tool"} />
+      <OptionsSpace />
+      <ToolBox />
+    </Box>
+  );
 }
 
-function RightView({ maxSize }: RightViewProps): JSX.Element {
+function InfoBox({ title }): JSX.Element {
   return (
     <Box
-      sx={{
-        backgroundColor: "orange",
-        width: "100%",
-        height: maxSize.height,
-      }}
+      className="info-box"
+      sx={{ border: "4.5px solid", textAlign: "center" }}
     >
-      Info
+      <Typography variant="h4" sx={{ fontWeight: "bold", fontFamily: "arial" }}>
+        {title ?? "Tool"} Info
+      </Typography>
+      <p> Line 1: 200, Line 2: 300</p>
+      <p> Line 3: 400, Line 4: 500</p>
     </Box>
   );
 }
